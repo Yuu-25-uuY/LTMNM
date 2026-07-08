@@ -1,0 +1,276 @@
+IPv6: TỔNG QUAN, ĐỊNH TUYẾN VÀ CÁC KỸ THUẬT CHUYỂN ĐỔI IPv4-IPv6
+LỜI MỞ ĐẦU
+Sự phát triển bùng nổ của Internet trong ba thập kỷ qua đã biến mạng lưới toàn cầu này trở thành hạ tầng thiết yếu cho mọi hoạt động kinh tế, xã hội. Tuy nhiên, giao thức nền tảng IPv4 đang đối mặt với thách thức cạn kiệt địa chỉ nghiêm trọng, đòi hỏi sự chuyển đổi khẩn cấp sang IPv6. Bài tiểu luận này trình bày tổng quan về IPv6, các cơ chế định tuyến và kỹ thuật chuyển đổi từ IPv4 sang IPv6.
+
+PHẦN I: TỔNG QUAN VỀ IPv6
+1. BỐI CẢNH VÀ TÍNH CẤP THIẾT
+1.1. Khủng hoảng cạn kiệt địa chỉ IPv4
+Sự phát triển bùng nổ của Internet trong ba thập kỷ qua đã biến mạng lưới toàn cầu này trở thành hạ tầng thiết yếu không thể thiếu cho mọi hoạt động kinh tế, xã hội và an ninh quốc phòng. Tuy nhiên, sự phát triển này đang đối mặt với những thách thức giới hạn cốt lõi của giao thức Internet phiên bản 4 (IPv4).
+Giao thức IPv4 sử dụng không gian địa chỉ 32-bit, cung cấp tối đa khoảng 4,3 tỷ địa chỉ (chính xác là 2³² = 4.294.967.296 địa chỉ). Con số này từng được coi là "khổng lồ" vào những năm 1980 khi IPv4 được thiết kế, thời điểm mà Internet chỉ kết nối vài trăm máy tính trong các viện nghiên cứu và trường đại học. Tuy nhiên, với sự bùng nổ của Internet thương mại từ giữa những năm 1990, số lượng thiết bị kết nối mạng tăng theo cấp số nhân. Đến đầu thế kỷ 21, với sự xuất hiện của điện thoại thông minh, máy tính bảng, và đặc biệt là các thiết bị IoT (Internet of Things), không gian địa chỉ IPv4 đã trở nên quá nhỏ bé so với nhu cầu thực tế.
+Các mốc lịch sử quan trọng:
+3 tháng 2 năm 2011: Đây là ngày có ý nghĩa lịch sử trong lịch sử phát triển Internet. Tổ chức cấp phát số hiệu Internet (IANA - Internet Assigned Numbers Authority) chính thức thông báo đã cấp phát 5 dải địa chỉ /8 cuối cùng (mỗi khối /8 chứa khoảng 16,7 triệu địa chỉ) cho 5 tổ chức quản lý địa chỉ khu vực (RIR - Regional Internet Registries) trên toàn cầu. Điều này đánh dấu việc kho dự trữ địa chỉ IPv4 toàn cầu đã chính thức cạn kiệt ở cấp độ IANA.
+15 tháng 4 năm 2011: Chỉ hai tháng sau, khu vực Châu Á - Thái Bình Dương (APNIC - Asia-Pacific Network Information Centre), nơi Việt Nam là thành viên, đã tuyên bố cạn kiệt nguồn IPv4 cấp phát thông thường. APNIC buộc phải chuyển sang chế độ cấp phát hạn chế, mỗi tổ chức chỉ được phân bổ tối đa một khối /22 (1.024 địa chỉ) dù nhu cầu thực tế có lớn đến đâu. Điều này đặt các nhà cung cấp dịch vụ Internet (ISP) và doanh nghiệp trong khu vực vào tình trạng khan hiếm tài nguyên nghiêm trọng để phát triển thuê bao mới.
+Các RIR khác cũng lần lượt cạn kiệt:
+
+RIPE NCC (Châu Âu): 25/11/2019
+LACNIC (Mỹ Latinh): 15/06/2020
+ARIN (Bắc Mỹ): 24/09/2015
+
+Thực tế này khẳng định nguồn tài nguyên IPv4 đã chính thức cạn kiệt ở cấp độ toàn cầu. Hiện nay, các địa chỉ IPv4 mới chỉ có thể thu được thông qua thị trường thứ cấp (mua bán địa chỉ đã sử dụng) với giá ngày càng cao, hoặc phải chờ các địa chỉ bị thu hồi từ các tổ chức không còn hoạt động.
+Tình hình tại Việt Nam:
+Tại Việt Nam, tính đến tháng 11/2024, tỷ lệ ứng dụng IPv6 đã đạt 65,5% tổng lượng truy cập Internet, xếp thứ 2 khu vực ASEAN (sau Malaysia) và nằm trong nhóm 10 quốc gia dẫn đầu toàn cầu về triển khai IPv6. Con số ấn tượng này là kết quả của chiến lược chuyển đổi IPv6 được Chính phủ Việt Nam triển khai từ năm 2011, với các văn bản chỉ đạo quan trọng như Quyết định 1521/QĐ-TTg về "Đề án chuyển đổi IPv6 tại Việt Nam" và kế hoạch IPv6.gov triển khai IPv6 trong các cơ quan Nhà nước.
+Các nhà mạng lớn như Viettel, VNPT, FPT đã tích cực triển khai IPv6 trên hạ tầng mạng di động 4G/5G và mạng cố định. Đặc biệt, mạng di động 4G tại Việt Nam đã chuyển sang mô hình Dual-Stack (song song IPv4/IPv6) hoặc IPv6-only với NAT64, cho phép hàng chục triệu thiết bị di động sử dụng IPv6 một cách tự nhiên mà người dùng không nhận biết.
+Điều này cho thấy việc chuyển đổi sang IPv6 tại Việt Nam không còn là lý thuyết hay kế hoạch xa vời, mà là một thực tế sống còn đang diễn ra hàng ngày để duy trì sự phát triển bền vững của hạ tầng Internet quốc gia.
+1.2. Hạn chế nghiêm trọng của giải pháp NAT (Network Address Translation)
+Trong nỗ lực kéo dài tuổi thọ của IPv4 trước áp lực cạn kiệt địa chỉ, kỹ thuật biên dịch địa chỉ mạng (NAT - Network Address Translation) đã được áp dụng rộng rãi từ cuối những năm 1990. NAT cho phép hàng nghìn, thậm chí hàng chục nghìn thiết bị trong mạng nội bộ (LAN) sử dụng địa chỉ Private (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) cùng chia sẻ một hoặc một nhóm nhỏ địa chỉ IPv4 công cộng (Public IP) để truy cập Internet.
+Nguyên lý hoạt động cơ bản của NAT:
+Khi một máy tính có địa chỉ Private (ví dụ: 192.168.1.100) muốn truy cập một máy chủ web trên Internet (ví dụ: 8.8.8.8), gói tin phải đi qua thiết bị NAT Gateway (thường là Router biên). Gateway này sẽ thay thế địa chỉ IP nguồn từ 192.168.1.100 thành địa chỉ Public của chính nó (ví dụ: 203.162.0.1) và thay đổi cổng nguồn để có thể theo dõi kết nối này trong bảng NAT. Khi máy chủ web trả lời, Gateway sẽ tra bảng NAT để biết gói tin này thuộc về máy nào trong mạng LAN và chuyển tiếp đúng đích.
+Mặc dù giải quyết được vấn đề thiếu hụt địa chỉ tạm thời, NAT lại phá vỡ nguyên lý thiết kế gốc của Internet:
+1. Vi phạm End-to-End Principle (Nguyên lý kết nối đầu cuối):
+Kiến trúc Internet ban đầu được thiết kế theo nguyên tắc mỗi thiết bị có một địa chỉ IP duy nhất toàn cầu, cho phép hai thiết bị bất kỳ kết nối trực tiếp với nhau mà không cần thiết bị trung gian. NAT phá vỡ nguyên tắc này bằng cách che giấu địa chỉ thực của thiết bị đằng sau một lớp "tường lửa" vô hình. Điều này tạo ra tính bất đối xứng: thiết bị bên trong NAT có thể khởi tạo kết nối ra ngoài, nhưng thiết bị bên ngoài không thể chủ động kết nối vào bên trong trừ khi có cấu hình Port Forwarding phức tạp.
+2. Làm tăng độ trễ đường truyền:
+Theo tài liệu kỹ thuật RFC 2993 của IETF về "Architectural Implications of NAT", thiết bị NAT phải thực hiện nhiều thao tác xử lý cho mỗi gói tin:
+
+Tra bảng NAT để xác định cách chuyển đổi địa chỉ
+Tính toán lại Checksum của IP Header và Transport Header (TCP/UDP)
+Quản lý trạng thái kết nối (theo dõi hàng nghìn đến hàng triệu kết nối đồng thời)
+Xử lý timeout và giải phóng bảng NAT khi kết nối kết thúc
+
+Các thao tác này làm tăng độ trễ xử lý (Processing Delay) từ vài micro giây đến vài mili giây tùy vào hiệu năng thiết bị. Trong kỷ nguyên yêu cầu độ trễ cực thấp cho các ứng dụng game online, giao dịch tài chính, phẫu thuật từ xa, mỗi mili giây trễ đều có ý nghĩa quan trọng.
+3. Gây khó khăn cho ứng dụng ngang hàng (P2P) và VoIP:
+Các ứng dụng P2P (BitTorrent, game multiplayer) và VoIP (Skype, Zoom, Microsoft Teams) cần khả năng thiết lập kết nối trực tiếp giữa hai thiết bị để tối ưu băng thông và độ trễ. Tuy nhiên, khi cả hai thiết bị đều nằm sau NAT, chúng không biết địa chỉ IP công cộng thực của nhau.
+Để giải quyết, các ứng dụng phải sử dụng các kỹ thuật phức tạp như:
+
+STUN (Session Traversal Utilities for NAT): Khám phá địa chỉ Public và loại NAT
+TURN (Traversal Using Relays around NAT): Sử dụng máy chủ trung gian để chuyển tiếp lưu lượng
+ICE (Interactive Connectivity Establishment): Kết hợp STUN và TURN
+
+Các giải pháp này tốn kém tài nguyên máy chủ, tăng độ trễ và phức tạp hóa triển khai ứng dụng.
+4. Phá vỡ cơ chế bảo mật IPsec:
+IPsec (Internet Protocol Security) là bộ giao thức bảo mật ở tầng Network, cung cấp mã hóa và xác thực end-to-end. Tuy nhiên, NAT thay đổi địa chỉ IP trong Header, làm thất bại cơ chế xác thực toàn vẹn gói tin của IPsec AH (Authentication Header). Mặc dù có giải pháp NAT-T (NAT Traversal) để bọc gói tin IPsec trong UDP, nhưng điều này lại tăng thêm overhead và phức tạp.
+5. Tạo "nút cổ chai" về hiệu năng và mở rộng:
+Thiết bị NAT Gateway trở thành điểm tập trung (Single Point of Failure) xử lý toàn bộ lưu lượng của mạng. Khi số lượng người dùng và thiết bị tăng lên, Gateway phải:
+
+Duy trì bảng NAT ngày càng lớn (hàng triệu mục)
+Xử lý hàng triệu gói tin mỗi giây
+Đối mặt với hiện tượng cạn kiệt cổng (Port Exhaustion) khi số kết nối vượt quá 65.535 cổng có sẵn
+
+Để giải quyết, doanh nghiệp phải đầu tư thiết bị NAT hiệu năng cao với chi phí đắt đỏ, hoặc triển khai nhiều lớp NAT (CGN - Carrier-Grade NAT) làm phức tạp hóa quản lý và troubleshooting.
+6. Khó khăn trong việc kiểm tra và bảo trì mạng:
+NAT che giấu địa chỉ thực của thiết bị, khiến việc truy vết nguồn gốc các vấn đề mạng (lỗi kết nối, tấn công bảo mật) trở nên khó khăn. Quản trị viên phải phân tích log NAT phức tạp, theo dõi thời điểm cụ thể để xác định thiết bị nào đã sử dụng địa chỉ Public nào tại thời điểm nào.
+Tóm lại, NAT chỉ là giải pháp tạm thời, không bền vững. Nó giống như việc "vá" một con đê đã xuống cấp thay vì xây dựng một hệ thống đê mới vững chắc. IPv6 chính là "hệ thống đê mới" đó.
+1.3. Nhu cầu kết nối bùng nổ của các công nghệ thế hệ mới (IoT, 5G, Cloud Computing)
+1. Internet of Things (IoT) - Internet vạn vật:
+Cuộc Cách mạng công nghiệp 4.0 với trọng tâm là IoT đang thay đổi căn bản cách thức hoạt động của các ngành công nghiệp, nông nghiệp, y tế, giao thông. IoT kết nối hàng tỷ thiết bị thông minh: cảm biến nhiệt độ, độ ẩm, camera an ninh, đèn giao thông thông minh, thiết bị y tế đeo được, xe tự hành, nhà máy thông minh...
+Theo các báo cáo dự báo công nghệ:
+
+Gartner: Dự đoán sẽ có 25 tỷ thiết bị IoT vào năm 2025
+Cisco: Ước tính 50 tỷ thiết bị được kết nối vào năm 2030
+IDC: Số lượng thiết bị IoT có thể lên tới 75 tỷ vào năm 2025
+
+Với 4,3 tỷ địa chỉ IPv4 (trong đó chỉ còn vài trăm triệu khả dụng), hoàn toàn không thể đáp ứng nhu cầu này. Mặc dù có thể sử dụng địa chỉ Private kết hợp NAT, nhưng như đã phân tích ở mục trước, điều này tạo ra vô số vấn đề về hiệu năng, bảo mật và khả năng mở rộng.
+Ví dụ thực tế: Một tòa nhà thông minh (Smart Building) có thể có hàng nghìn cảm biến (nhiệt độ, ánh sáng, chuyển động, chất lượng không khí), hàng trăm camera, hệ thống điều hòa, thang máy, cửa tự động... Nếu sử dụng IPv4, tất cả các thiết bị này phải nằm sau NAT, gây khó khăn trong việc quản lý tập trung, cập nhật firmware từ xa, và đảm bảo bảo mật end-to-end. Với IPv6, mỗi thiết bị có thể có địa chỉ toàn cầu riêng, dễ dàng quản lý và bảo mật.
+2. Mạng di động 5G:
+Công nghệ 5G không chỉ là nâng cấp tốc độ so với 4G, mà là một cuộc cách mạng về kiến trúc mạng. 5G được thiết kế để hỗ trợ ba loại hình dịch vụ chính:
+
+eMBB (Enhanced Mobile Broadband): Băng thông rộng di động nâng cao (tốc độ lên tới 20 Gbps)
+URLLC (Ultra-Reliable Low-Latency Communications): Truyền thông độ tin cậy siêu cao, độ trễ cực thấp (< 1ms) cho xe tự hành, phẫu thuật từ xa
+mMTC (Massive Machine Type Communications): Kết nối số lượng lớn thiết bị IoT (1 triệu thiết bị/km²)
+
+Các tổ chức tiêu chuẩn hóa viễn thông quốc tế như 3GPP (3rd Generation Partnership Project) đã xác định IPv6 là giao thức bắt buộc và mặc định trong kiến trúc mạng lõi 5G (5G Core Network). Lý do:
+
+Loại bỏ NAT: 5G yêu cầu định tuyến tối ưu với độ trễ cực thấp. NAT tạo ra độ trễ không chấp nhận được cho các ứng dụng URLLC.
+Network Slicing: Đây là tính năng then chốt của 5G, cho phép tạo nhiều mạng ảo logic trên cùng một hạ tầng vật lý, mỗi mạng được tối ưu cho một loại dịch vụ cụ thể. Việc phân lớp mạng phức tạp này đòi hỏi không gian địa chỉ IPv6 khổng lồ.
+End-to-End Quality of Service (QoS): 5G cần đảm bảo QoS từ đầu cuối đến đầu cuối. NAT phá vỡ khả năng này vì che giấu địa chỉ thực của thiết bị.
+
+Thực tế triển khai tại Việt Nam: Các nhà mạng Viettel, VNPT, VinaPhone đang triển khai 5G với kiến trúc IPv6-only hoặc Dual-Stack. Điều này có nghĩa là hàng chục triệu smartphone 5G tại Việt Nam đang sử dụng IPv6 làm giao thức chính, thậm chí người dùng không nhận biết.
+3. Cloud Computing và Data Center:
+Các nhà cung cấp dịch vụ đám mây lớn như AWS, Google Cloud, Microsoft Azure đang chuyển sang IPv6 để:
+
+Đơn giản hóa kiến trúc mạng (loại bỏ các lớp NAT phức tạp)
+Tăng hiệu năng (định tuyến trực tiếp, giảm độ trễ)
+Giảm chi phí vận hành (không cần mua và quản lý địa chỉ IPv4 đắt đỏ)
+Hỗ trợ mở rộng không giới hạn (spin up hàng nghìn server trong vài phút)
+
+Do đó, nghiên cứu và triển khai IPv6 không phải là lựa chọn mà là điều kiện tiên quyết để các doanh nghiệp, tổ chức tại Việt Nam có thể tiếp cận và tận dụng các công nghệ tiên tiến này trong tương lai gần.
+2. LỊCH SỬ RA ĐỜI VÀ PHÁT TRIỂN CỦA IPv6
+2.1. Giai đoạn thai nghén (1990-1994)
+Vào đầu những năm 1990, khi Internet bắt đầu chuyển từ mạng học thuật sang mạng thương mại, các chuyên gia trong IETF (Internet Engineering Task Force) nhận thấy một số vấn đề nghiêm trọng:
+Dự báo cạn kiệt địa chỉ: Dựa trên tốc độ tăng trưởng của Internet lúc bấy giờ, các nhà nghiên cứu dự đoán không gian địa chỉ IPv4 sẽ cạn kiệt vào khoảng năm 2005-2010.
+Hạn chế định tuyến: Bảng định tuyến toàn cầu (Global Routing Table) tăng trưởng quá nhanh do việc phân bổ địa chỉ không hiệu quả, gây quá tải cho các Router trục chính (Backbone Router).
+Thiếu các tính năng hiện đại: IPv4 thiếu hỗ trợ tự động cấu hình, bảo mật tích hợp, và khả năng di động (Mobile IP).
+Để giải quyết các vấn đề này, IETF khởi xướng dự án IPng (IP Next Generation) vào tháng 7/1993 với mục tiêu tìm kiếm giao thức thế hệ kế tiếp thay thế IPv4.
+2.2. Quá trình lựa chọn giao thức (1993-1995)
+IETF nhận được nhiều đề xuất từ cộng đồng quốc tế, trong đó có một số đề xuất nổi bật:
+TUBA (TCP and UDP with Bigger Addresses): Đề xuất sử dụng lại giao thức CLNP của ISO/OSI với không gian địa chỉ lớn hơn.
+CATNIP (Common Architecture for the Internet): Đề xuất tích hợp các giao thức IPv4, IPv6 và CLNP.
+SIPP (Simple Internet Protocol Plus): Đề xuất của nhóm kỹ sư từ Sun Microsystems và các tổ chức khác, thiết kế một giao thức đơn giản, hiệu quả, tương thích ngược với IPv4.
+Sau nhiều cuộc tranh luận, đánh giá kỹ thuật và thảo luận công khai, SIPP được chọn làm nền tảng cho giao thức mới vào năm 1994. Lý do lựa chọn:
+
+Thiết kế đơn giản, dễ triển khai
+Header cố định giúp xử lý nhanh
+Mở rộng linh hoạt với Extension Headers
+Hỗ trợ tốt cho cơ chế chuyển đổi từ IPv4
+
+SIPP được đổi tên thành IPv6 (bỏ qua IPv5 vì đã được sử dụng cho giao thức thử nghiệm Internet Stream Protocol).
+2.3. Giai đoạn chuẩn hóa (1995-1998)
+Trong giai đoạn này, IETF làm việc chuyên sâu để hoàn thiện các khía cạnh kỹ thuật của IPv6:
+Tháng 12/1995: RFC 1883 - IPv6 Specification (Đặc tả IPv6 ban đầu)
+1996-1998: Hàng loạt RFC bổ sung được công bố:
+
+RFC 1884: Kiến trúc địa chỉ IPv6
+RFC 1885: ICMPv6
+RFC 1886: DNS Extensions cho IPv6
+RFC 2080: RIPng cho IPv6
+RFC 2460: Internet Protocol, Version 6 (IPv6) Specification (Thay thế RFC 1883)
+
+Tháng 12/1998: RFC 2460 được công bố chính thức, đánh dấu việc hoàn thành giai đoạn chuẩn hóa cơ bản. RFC 2460 trở thành tài liệu tiêu chuẩn chính thức (Internet Standard) cho IPv6.
+2.4. Giai đoạn triển khai thực nghiệm (1999-2010)
+1999-2004: 6bone - Mạng thử nghiệm IPv6 toàn cầu
+6bone là một mạng overlay thử nghiệm IPv6 trên nền tảng Internet IPv4, cho phép các tổ chức nghiên cứu, trường đại học và công ty công nghệ thử nghiệm IPv6. Tại thời điểm đỉnh cao (2003), 6bone kết nối hàng nghìn mạng tại hơn 50 quốc gia.
+2006: Các RIR bắt đầu cấp phát IPv6
+Các tổ chức quản lý địa chỉ khu vực (RIR) chính thức mở dịch vụ cấp phát địa chỉ IPv6 cho ISP và tổ chức, thường là khối /32 (cung cấp 2⁹⁶ địa chỉ).
+2008: World IPv6 Day
+Các tổ chức lớn như Google, Facebook, Yahoo bắt đầu thử nghiệm dịch vụ IPv6 song song với IPv4.
+2011: World IPv6 Launch
+Ngày 6/6/2012 được chọn là ngày "bật" IPv6 vĩnh viễn (không còn tắt) cho các dịch vụ của các công ty công nghệ lớn. Đây là dấu mốc quan trọng đánh dấu IPv6 chuyển từ giai đoạn thử nghiệm sang triển khai thực tế.
+2.5. Giai đoạn cập nhật và hoàn thiện (2010-nay)
+2017: RFC 8200 - Cập nhật đặc tả IPv6
+Sau gần 20 năm triển khai, IETF công bố RFC 8200 để thay thế RFC 2460. RFC 8200 làm rõ một số điểm mơ hồ, sửa lỗi và cập nhật kinh nghiệm triển khai thực tế:
+
+Làm rõ cơ chế xử lý Extension Headers
+Cập nhật yêu cầu về MTU tối thiểu (1280 bytes)
+Loại bỏ một số Header không còn được sử dụng
+
+2018-nay: Triển khai IPv6-only và SRv6
+Xu hướng hiện tại là chuyển sang mô hình IPv6-only (loại bỏ hoàn toàn IPv4) và triển khai công nghệ SRv6 (Segment Routing over IPv6) - công nghệ định tuyến nguồn thế hệ mới.
+2.6. Ý nghĩa lịch sử
+Sự ra đời của IPv6 không chỉ là việc mở rộng không gian địa chỉ, mà là cơ hội để thiết kế lại Internet theo các nguyên tắc hiện đại:
+Đơn giản hóa: Loại bỏ các tính năng không cần thiết hoặc ít dùng của IPv4 (như Broadcast, Fragmentation tại Router, Header Checksum).
+Tối ưu hóa hiệu năng: Header cố định giúp phần cứng xử lý nhanh hơn, giảm độ trễ.
+Bảo mật tích hợp: IPsec được thiết kế sẵn trong kiến trúc, không phải là add-on.
+Mở rộng linh hoạt: Extension Headers cho phép thêm tính năng mới mà không cần thay đổi Header chính.
+Tự động hóa: SLAAC giúp thiết bị tự cấu hình, giảm gánh nặng quản trị.
+Hiện nay, IPv6 đã và đang được triển khai rộng rãi trên toàn cầu, hoạt động song song với IPv4 trong giai đoạn chuyển đổi dài hạn dự kiến kéo dài đến năm 2030-2040.
+3. SO SÁNH CHI TIẾT IPv6 VÀ IPv4
+3.1. Không gian địa chỉ
+IPv4:
+
+Sử dụng 32-bit
+Cung cấp ~4,3 tỷ địa chỉ (2³²)
+Không đủ cho thiết bị hiện đại
+
+IPv6:
+
+Sử dụng 128-bit
+Cung cấp ~3,4×10³⁸ địa chỉ (2¹²⁸)
+Đủ cấp địa chỉ cho mọi thiết bị trong nhiều thập kỷ
+
+3.2. Cấu trúc Header
+Cải tiến quan trọng của IPv6:
+
+Độ dài cố định: Header IPv6 có kích thước cố định 40 bytes (IPv4: 20-60 bytes), giúp phần cứng Router xử lý nhanh hơn.
+Loại bỏ Checksum: IPv6 bỏ trường kiểm tra lỗi vì các công nghệ lớp 2 và lớp 4 đã có cơ chế kiểm soát tốt, giảm độ trễ xử lý.
+Không phân mảnh tại Router: Router không chia nhỏ gói tin. Nếu gói tin quá lớn, Router hủy và gửi thông báo ICMPv6 "Packet Too Big", giảm tải cho thiết bị mạng.
+Extension Headers: Thông tin bổ sung được đưa vào các header mở rộng nằm giữa IPv6 Header và Transport Header, giúp linh hoạt và dễ nâng cấp.
+
+3.3. Loại bỏ Broadcast
+IPv6 loại bỏ hoàn toàn Broadcast, thay bằng Multicast với định danh cụ thể. Điểm nổi bật là Solicited-Node Multicast Address - thay thế ARP của IPv4. Mỗi thiết bị tự động tính toán và gia nhập nhóm Multicast dựa trên 24-bit cuối địa chỉ IP, chỉ thiết bị đích nhận và xử lý gói tin.
+3.4. Tự động cấu hình (SLAAC)
+IPv6 hỗ trợ tự động cấu hình không trạng thái (SLAAC):
+
+Thiết bị lắng nghe thông tin từ Router
+Tự sinh địa chỉ IP dựa trên Prefix nhận được
+Không cần DHCP Server
+Đảm bảo mạng hoạt động khi hệ thống máy chủ gặp sự cố
+
+3.5. Bảo mật tích hợp (IPsec)
+Trong IPv6, IPsec được quy hoạch ngay từ thiết kế ban đầu thông qua Extension Headers:
+
+AH (Authentication Header): Đảm bảo toàn vẹn dữ liệu
+ESP (Encapsulating Security Payload): Mã hóa dữ liệu, đảm bảo bí mật
+
+4. CẤU TRÚC VÀ BIỂU DIỄN ĐỊA CHỈ IPv6
+4.1. Cấu trúc 128-bit
+Địa chỉ IPv6 chia thành 8 nhóm, mỗi nhóm 16-bit, biểu diễn bằng số Hexadecimal, ngăn cách bởi dấu hai chấm.
+Dạng đầy đủ:
+2001:0DB8:0000:0000:0000:A000:0001:1234
+4.2. Quy tắc nén địa chỉ (RFC 5952)
+
+Bỏ số 0 đứng đầu mỗi nhóm:
+
+0DB8 → DB8
+0001 → 1
+
+
+Thay nhóm số 0 liên tiếp bằng ::
+
+Chỉ dùng một lần trong một địa chỉ
+Gốc: 2001:0DB8:0000:0000:0000:A000:0001:1234
+Rút gọn: 2001:DB8::A000:1:1234
+
+
+
+5. PHÂN LOẠI ĐỊA CHỈ IPv6
+5.1. Unicast Address (Địa chỉ đơn hướng)
+Global Unicast Address (GUA):
+
+Bắt đầu: 2000::/3
+Phạm vi: Toàn cầu (Internet)
+Ví dụ: 2001:4860:4860::8888 (Google DNS)
+Tương đương Public IP trong IPv4
+
+Link-Local Address (LLA):
+
+Bắt đầu: FE80::/10
+Phạm vi: Chỉ trong một LAN
+Router không chuyển tiếp ra ngoài
+Vai trò: Giao tiếp hàng xóm, làm địa chỉ Next-hop
+Tự động tạo khi card mạng khởi động
+
+Unique Local Address (ULA):
+
+Bắt đầu: FC00::/7 (thực tế FD00::/8)
+Phạm vi: Nội bộ tổ chức
+Tương đương Private IP (10.x, 192.168.x) trong IPv4
+
+5.2. Multicast Address
+
+Bắt đầu: FF00::/8
+Gửi gói tin đến một nhóm thiết bị
+Địa chỉ quan trọng:
+
+FF02::1: Tất cả các nút trong LAN
+FF02::2: Tất cả Router
+FF02::1:FFxx:xxxx: Solicited-Node Multicast
+
+
+
+5.3. Anycast Address
+
+Khái niệm: "Một địa chỉ - Nhiều điểm đích"
+Cùng địa chỉ được gán cho nhiều Server
+Hệ thống định tuyến đưa gói tin đến Server gần nhất
+Ứng dụng: DNS, CDN, cân bằng tải
+
+6. CƠ CHẾ CẤP PHÁT ĐỊA CHỈ
+6.1. SLAAC (Stateless Address Autoconfiguration)
+Quy trình:
+
+Router Solicitation (RS): Máy tính hỏi "Có Router nào không?" (Multicast FF02::2)
+Router Advertisement (RA): Router trả lời với Prefix mạng
+Tự tạo IP: Máy tính lấy Prefix + tự sinh 64-bit đuôi (EUI-64 hoặc ngẫu nhiên)
+DAD (Duplicate Address Detection): Kiểm tra trùng lặp địa chỉ
+
+Ưu điểm: Không cần Server, cấu hình nhẹ nhàng
+6.2. Stateful DHCPv6
+
+Quản trị viên kiểm soát chính xác IP cấp phát
+Router bật cờ M (Managed) trong RA
+DHCPv6 Server cấp IP, DNS, Domain và lưu trạng thái
+
+6.3. Stateless DHCPv6 (Mô hình lai)
+
+Địa chỉ IP: Dùng SLAAC
+Thông tin bổ trợ (DNS, NTP): Dùng DHCPv6
+Router bật cờ O (Other Configuration)
