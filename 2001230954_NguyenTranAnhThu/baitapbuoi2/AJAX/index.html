@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Form thông tin</title>
+</head>
+
+<body>
+    <button id="sendBtn">Gửi dữ liệu</button>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById("sendBtn").onclick = function () {
+            fetch("process.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "name=Thư&age=20"
+            })
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("result").innerText = data;
+                });
+        };
+    </script>
+</body>
+
+</html>
