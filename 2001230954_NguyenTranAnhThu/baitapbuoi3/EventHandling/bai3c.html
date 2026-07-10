@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Bài 03c - Đồng hồ</title></head>
+<body>
+  <h1 id="clock"></h1>
+<script>
+  function updateClock() {
+    let now = new Date();
+    // new Date()  → tạo 1 object chứa thời điểm HIỆN TẠI theo đồng hồ của MÁY NGƯỜI DÙNG
+
+    document.getElementById("clock").innerText = now.toLocaleTimeString();
+    // .toLocaleTimeString()  → định dạng giờ:phút:giây theo chuẩn ngôn ngữ/vùng của trình duyệt
+  }
+
+  setInterval(updateClock, 1000);
+  // setInterval(hàm, mili-giây)  → gọi lại "updateClock" liên tục, cách nhau 1000ms = 1 giây
+  // Đây là vòng lặp CHẠY NGẦM, không chặn các thao tác khác của người dùng trên trang
+
+  updateClock();
+  // Gọi thêm 1 lần NGAY LẬP TỨC — vì setInterval chỉ chạy lần đầu SAU 1 giây,
+  // nếu không có dòng này, người dùng sẽ thấy đồng hồ trống trong giây đầu tiên
+</script>
+</body>
+</html>

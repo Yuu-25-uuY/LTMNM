@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 06 - Danh sách sản phẩm (JSON)</title>
+</head>
+
+<body>
+    <table border="1" id="tbl"></table>
+    <script>
+        fetch('products.json')
+            // Gửi GET request tới file JSON tĩnh (không qua PHP) — fetch() đọc được cả file tĩnh lẫn API động
+
+            .then(res => res.json())
+            // res.json()  → PARSE (phân tích) nội dung response từ chuỗi JSON thành MẢNG/OBJECT JavaScript thật
+            //                khác với res.text() ở bài 04/05 vì ở đây dữ liệu là JSON có cấu trúc, cần parse
+
+            .then(data => {
+                // "data" giờ là 1 mảng JS: [{name:"Sản phẩm 1", price:10000}, {...}]
+
+                let html = "<tr><th>Tên</th><th>Giá</th></tr>";
+                // Khởi tạo biến chuỗi html, bắt đầu bằng dòng tiêu đề bảng
+
+                data.forEach(p => {
+                    // .forEach(hàm)  → lặp qua TỪNG phần tử của mảng "data", mỗi lần "p" là 1 object sản phẩm
+
+                    html += `<tr><td>${p.name}</td><td>${p.price}</td></tr>`;
+                    // += : nối thêm chuỗi mới vào cuối biến html hiện có (không ghi đè)
+                    // ${p.name}, ${p.price} : lấy 2 thuộc tính của object p, chèn vào template string
+                });
+
+                document.getElementById("tbl").innerHTML = html;
+                // Gán TOÀN BỘ chuỗi HTML đã ghép xong vào bảng CHỈ 1 LẦN
+                // (hiệu quả hơn nhiều so với cập nhật DOM từng dòng một trong vòng lặp)
+            });
+    </script>
+</body>
+
+</html>

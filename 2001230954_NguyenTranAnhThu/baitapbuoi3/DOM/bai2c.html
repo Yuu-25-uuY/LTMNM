@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 02c - Thêm vào danh sách</title>
+</head>
+
+<body>
+    <input type="text" id="item">
+    <button onclick="addItem()">Thêm</button>
+    <ul id="list"></ul> <!-- Danh sách rỗng ban đầu, sẽ được JS thêm <li> vào -->
+    <script>
+        function addItem() {
+            let val = document.getElementById("item").value;   // Lấy nội dung người dùng vừa gõ
+
+            if (val.trim() !== "") {
+                // .trim()  → xóa khoảng trắng thừa ở đầu/cuối chuỗi
+                // !== ""   → chỉ thêm vào danh sách nếu sau khi trim vẫn còn ký tự (tránh thêm dòng trống)
+
+                let li = document.createElement("li");
+                // Tạo MỚI 1 phần tử <li> trong bộ nhớ trình duyệt — nó CHƯA hiển thị trên trang lúc này
+
+                li.innerText = val;
+                // Gán nội dung chữ cho phần tử <li> vừa tạo
+
+                document.getElementById("list").appendChild(li);
+                // .appendChild(li)  → gắn phần tử <li> vào làm con cuối cùng của <ul id="list">
+                // Đây là lúc phần tử THỰC SỰ xuất hiện trên trang
+
+                document.getElementById("item").value = "";
+                // Xóa trắng lại ô input sau khi đã thêm, để người dùng gõ tiếp mục mới
+            }
+        }
+    </script>
+</body>
+
+</html>

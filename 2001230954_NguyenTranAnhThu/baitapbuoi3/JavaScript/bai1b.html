@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <div id="info"></div> <!-- Nơi sẽ hiển thị tên + tuổi -->
+    <script>
+        let name = "Thư";              // Khai báo biến "name", kiểu string, giá trị "An"
+        let age = 20;                 // Khai báo biến "age", kiểu number, giá trị 20
+        console.log(name, age);       // In 2 biến ra tab Console của DevTools (F12) - chỉ dev thấy được
+        document.getElementById("info").innerHTML = `Tên: ${name}, Tuổi: ${age}`;
+        // .innerHTML thay vì .innerText: cho phép chèn cả mã HTML (ở đây không có HTML nào nên 2 cái tương đương)
+        // `Tên: ${name}, Tuổi: ${age}`  → template string: ${...} tự động thay bằng giá trị biến bên trong
+    </script>
+</body>
+
+</html>

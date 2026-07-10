@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Bài 07 - Tìm kiếm sản phẩm</title>
+</head>
+
+<body>
+  <input type="text" id="kw" placeholder="Nhập từ khóa">
+  <button onclick="search()">Tìm kiếm</button>
+  <ul id="result"></ul>
+  <script>
+    function search() {
+      let q = document.getElementById("kw").value;      // Lấy từ khóa người dùng gõ
+
+      fetch('search.php?q=' + encodeURIComponent(q))
+        // encodeURIComponent(q)  → mã hóa từ khóa để an toàn khi ghép vào URL
+        //                           (VD: khoảng trắng thành %20, ký tự đặc biệt được escape đúng chuẩn)
+        // Ghép thành URL dạng: search.php?q=iphone
+
+        .then(res => res.json())          // Parse JSON trả về thành mảng JS
+        .then(data => {
+          document.getElementById("result").innerHTML =
+            data.map(p => `<li>${p.name} - ${p.price}</li>`).join('');
+          // data.map(hàm)  → tạo MẢNG MỚI, mỗi phần tử là chuỗi <li>...</li> tương ứng
+          // .join('')       → nối tất cả phần tử của mảng chuỗi đó thành 1 chuỗi duy nhất, không có ký tự nối
+        });
+    }
+  </script>
+</body>
+
+</html>

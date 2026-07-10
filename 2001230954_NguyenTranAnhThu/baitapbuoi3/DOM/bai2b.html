@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 02b - Hiển thị nội dung input</title>
+</head>
+
+<body>
+    <input type="text" id="txt" placeholder="Nhập gì đó"> <!-- Ô nhập chữ tự do -->
+    <button onclick="showText()">Hiển thị</button>
+    <div id="output"></div> <!-- Nơi hiện lại nội dung đã nhập -->
+    <script>
+        function showText() {
+            document.getElementById("output").innerText =
+                document.getElementById("txt").value;
+            // Lấy .value của ô input "txt", gán trực tiếp làm .innerText của div "output"
+            // Không cần biến trung gian vì chỉ dùng giá trị này 1 lần duy nhất
+        }
+    </script>
+</body>
+
+</html>

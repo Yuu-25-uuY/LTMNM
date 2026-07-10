@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"></head>
+<body>
+  <button onclick="changeBg()">Đổi màu nền</button>
+<script>
+  function changeBg() {
+    document.body.style.backgroundColor =
+      "#" + Math.floor(Math.random() * 16777215).toString(16);
+      // Math.random()          → sinh số thực ngẫu nhiên trong khoảng [0, 1)
+      // * 16777215             → nhân với 0xFFFFFF (giá trị màu lớn nhất, hệ thập phân)
+      // Math.floor(...)        → làm tròn xuống thành số nguyên
+      // .toString(16)          → đổi số nguyên đó sang hệ cơ số 16 (hex), ví dụ 255 → "ff"
+      // "#" + ...              → ghép dấu # phía trước để thành mã màu CSS hợp lệ, VD "#a3f2c1"
+      // document.body.style.backgroundColor = ...  → gán trực tiếp CSS inline cho thẻ <body>
+  }
+</script>
+</body>
+</html>

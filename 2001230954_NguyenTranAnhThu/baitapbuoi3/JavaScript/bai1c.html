@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <input type="number" id="age" placeholder="Nhập tuổi"> <!-- Ô nhập số, hiện chữ mờ "Nhập tuổi" -->
+    <button onclick="checkAge()">Kiểm tra</button> <!-- Khi click, gọi hàm checkAge() -->
+    <p id="result"></p> <!-- Nơi hiển thị kết quả -->
+    <script>
+        function checkAge() {                                   // Định nghĩa hàm, chỉ chạy khi được gọi
+            let age = document.getElementById("age").value;
+            // .value  → lấy giá trị người dùng đã gõ vào ô input (luôn trả về kiểu CHUỖI)
+
+            if (age >= 18) {
+                // So sánh "age" (chuỗi) với số 18: JS tự động ép kiểu chuỗi số thành số để so sánh
+                document.getElementById("result").innerText = "Bạn đã đủ tuổi";
+            } else {
+                document.getElementById("result").innerText = "Bạn chưa đủ tuổi";
+            }
+        }
+    </script>
+</body>
+
+</html>

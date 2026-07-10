@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Bài 09 - Dự báo thời tiết</title>
+  <style>
+    #weather {
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 220px;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <input type="text" id="city" placeholder="Nhập tên thành phố">
+  <button onclick="getWeather()">Xem</button>
+  <div id="weather"></div>
+  <script>
+    function getWeather() {
+      let c = document.getElementById("city").value;      // Lấy tên thành phố người dùng nhập
+
+      fetch('weather.php?city=' + encodeURIComponent(c))
+        // Ghép tên thành phố vào URL, encodeURIComponent để tránh lỗi khi có dấu cách/ký tự đặc biệt
+
+        .then(res => res.json())
+        .then(data => {
+          // "data" là object dạng {temp: 30, desc: "Nắng đẹp"}
+
+          document.getElementById("weather").innerHTML =
+            `<h3>${c}</h3><p>Nhiệt độ: ${data.temp}°C</p><p>${data.desc}</p>`;
+          // Dựng sẵn cấu trúc HTML "card" bằng template string,
+          // chèn tên thành phố (biến c) và 2 thuộc tính của data vào đúng vị trí
+        });
+    }
+  </script>
+</body>
+
+</html>

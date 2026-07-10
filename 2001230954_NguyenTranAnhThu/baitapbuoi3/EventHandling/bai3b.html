@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 03b - Kiểm tra email</title>
+</head>
+
+<body>
+    <form onsubmit="return validateEmail()">
+        <!-- onsubmit: chạy hàm validateEmail() TRƯỚC KHI form thực sự gửi đi -->
+        <!-- "return ..." : giá trị hàm trả về (true/false) quyết định form có được submit thật hay không -->
+        <input type="text" id="email" placeholder="Nhập email">
+        <button type="submit">Kiểm tra</button>
+        <!-- type="submit": bấm nút này sẽ kích hoạt sự kiện onsubmit của form cha -->
+    </form>
+    <p id="msg"></p>
+    <script>
+        function validateEmail() {
+            let email = document.getElementById("email").value;    // Lấy chuỗi email người dùng nhập
+
+            let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            // /^ ... $/           : bắt buộc khớp từ đầu đến cuối chuỗi, không thừa ký tự nào
+            // [^\s@]+             : 1 hoặc nhiều ký tự KHÔNG PHẢI khoảng trắng và KHÔNG PHẢI @ (phần trước @)
+            // @                   : bắt buộc có đúng 1 ký tự @
+            // [^\s@]+             : phần tên miền, cũng không chứa khoảng trắng/@
+            // \.                  : bắt buộc có dấu chấm (dấu \ để "thoát" ký tự đặc biệt . trong regex)
+            // [^\s@]+             : phần đuôi domain (vd: com, vn)
+
+            if (regex.test(email)) {
+                // regex.test(email)  → trả về true nếu chuỗi email khớp đúng mẫu regex, false nếu không
+                document.getElementById("msg").innerText = "Email hợp lệ";
+            } else {
+                document.getElementById("msg").innerText = "Email không hợp lệ";
+            }
+
+            return false;
+            // Luôn trả về false để CHẶN form submit thật (tức chặn việc trang bị tải lại)
+            // Nếu không có dòng này, dòng chữ kết quả sẽ hiện ra rồi mất ngay vì trang reload
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 04 - Giờ server</title>
+</head>
+
+<body>
+    <h1 id="time"></h1>
+    <script>
+        function getTime() {
+            fetch('time.php')
+                // fetch(url)  → gửi 1 HTTP request (mặc định là GET) tới "time.php", KHÔNG làm reload trang
+                // Trả về 1 Promise (tạm hiểu: "lời hứa sẽ có kết quả trong tương lai gần")
+
+                .then(res => res.text())
+                // .then(...)   → chạy khi request THÀNH CÔNG, "res" là object response nhận về
+                // res.text()   → đọc nội dung response dưới dạng CHUỖI TEXT thuần (vì time.php echo ra text)
+                // Bản thân res.text() cũng trả về 1 Promise khác (nên cần .then() tiếp theo)
+
+                .then(data => document.getElementById("time").innerText = data);
+            // .then thứ 2 → nhận "data" chính là chuỗi giờ đã đọc được, gán vào innerText của <h1>
+        }
+
+        setInterval(getTime, 5000);
+        // Gọi lại getTime() mỗi 5000ms = 5 giây → giờ hiển thị tự cập nhật định kỳ
+
+        getTime();
+        // Gọi ngay 1 lần khi trang vừa tải, không cần đợi 5 giây đầu tiên
+    </script>
+</body>
+
+</html>
