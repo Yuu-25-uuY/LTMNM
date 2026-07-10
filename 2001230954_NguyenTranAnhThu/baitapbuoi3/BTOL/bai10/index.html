@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>To-do List</title></head>
+<body>
+    <input type="text" id="taskInput" placeholder="Nhập việc cần làm...">
+    <button onclick="addTask()">Thêm</button>
+    <ul id="taskList"></ul>
+
+    <script>
+    function loadTasks() {
+        fetch('todo.php').then(res => res.json()).then(data => {
+            const list = document.getElementById('taskList');
+            list.innerHTML = '';
+            data.forEach(t => {
+                list.innerHTML += `<li>
+                    <span style="${t.done ? 'text-decoration:line-through' : ''}" onclick="toggleTask(${t.id})">${t.task}</span>
+                    <button onclick="deleteTask(${t.id})">Xóa</button>
+                </li>`;
+            });
+        });
+    }
+
+    function sendAction(action, id = null, task = null) {
+        let fd = new FormData();
+        fd.append('action', action);
+        if(id) fd.append('id', id);
+        if(task) fd.append('task', task);
+        fetch('todo.php', {method: 'POST', body: fd}).then(loadTasks);
+    }
+
+    function addTask() { sendAction('add', null, document.getElementById('taskInput').value); }
+    function deleteTask(id) { sendAction('delete', id); }
+    function toggleTask(id) { sendAction('toggle', id); }
+
+    loadTasks(); // Tải dữ liệu khi mở trang
+    </script>
+</body>
+</html>

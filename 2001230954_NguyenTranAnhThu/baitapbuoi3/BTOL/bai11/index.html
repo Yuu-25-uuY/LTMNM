@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 11 - Upload File</title>
+</head>
+
+<body>
+    <table id="tbl" border="1"></table>
+    <script>
+        function loadRates() {
+            fetch('rates.json')
+                .then(res => res.json())
+                .then(data => {
+                    let html = "<tr><th>Ngoại tệ</th><th>Tỷ giá</th></tr>";
+                    for (let key in data) html += `<tr><td>${key}</td><td>${data[key]}</td></tr>`;
+                    document.getElementById('tbl').innerHTML = html;
+                });
+        }
+        setInterval(loadRates, 600000); // 600,000ms = 10 phút
+        loadRates();
+    </script>
+</body>
+
+</html>
