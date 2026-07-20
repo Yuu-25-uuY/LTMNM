@@ -1,0 +1,47 @@
+[ NGƯỜI DÙNG ]
+      |
+      | 1. Điền form tạo bài viết và bấm "Lưu"
+      v
+[ TRÌNH DUYỆT ] 
+      |
+      | 2. Gói dữ liệu gửi đi (POST request)
+      v
+[ ROUTE (web.php) ]
+      |
+      | 3. Bắt request, gọi hàm store() của Controller
+      v
+[ CONTROLLER (ArticleController) ]
+      |
+      | 4. Kiểm tra dữ liệu (Validate)
+      | 5. Đọc file articles.txt (Lấy danh sách cũ)
+      | 6. Thêm bài viết vừa gõ vào danh sách
+      | 7. Mã hóa JSON và ghi đè lại toàn bộ vào file
+      v
+[ FILE: articles.txt ] 
+ (Nằm im trên ổ cứng)
+      |
+      | 8. Controller ra lệnh cho trình duyệt: "Lưu xong rồi, quay về trang chủ đi!"
+      v
+[ TRÌNH DUYỆT ]
+      |
+      | 9. Ngoan ngoãn quay về trang chủ (Gửi GET request)
+      v
+[ ROUTE (web.php) ]
+      |
+      | 10. Bắt request, gọi hàm index() của Controller
+      v
+[ CONTROLLER ]
+      |
+      | 11. Mở file articles.txt ra đọc lại từ đầu
+      | 12. Dịch văn bản JSON thành Mảng PHP
+      | 13. Gửi Mảng này sang cho file Giao diện (View)
+      v
+[ VIEW (index.blade.php) ]
+      |
+      | 14. Dùng vòng lặp (@forelse) duyệt qua mảng
+      | 15. Lắp ghép dữ liệu vào các thẻ <table>, <tr>, <td>
+      v
+[ TRÌNH DUYỆT ] 
+      |
+      v
+[ NGƯỜI DÙNG ] (Nhìn thấy danh sách bài viết hiện ra trên màn hình!)
